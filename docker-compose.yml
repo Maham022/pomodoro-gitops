@@ -6,7 +6,7 @@ services:
       - pomodoro-net
 
   pomodoro-web:
-    image: pomodoro-app:1
+    image: pomodoro-app:2
     container_name: gitops-pomodoro-web
     ports:
       - "4000:3000"
