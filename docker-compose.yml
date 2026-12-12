@@ -1,0 +1,22 @@
+services:
+  pomodoro-db:
+    image: mongo:6
+    container_name: gitops-pomodoro-db
+    networks:
+      - pomodoro-net
+
+  pomodoro-web:
+    image: pomodoro-app:1
+    container_name: gitops-pomodoro-web
+    ports:
+      - "4000:3000"
+    environment:
+      - MONGO_URI=mongodb://gitops-pomodoro-db:27017/pomodoro
+    depends_on:
+      - pomodoro-db
+    networks:
+      - pomodoro-net
+
+networks:
+  pomodoro-net:
+    external: true
